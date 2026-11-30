@@ -2,9 +2,10 @@
 import { Head, Link } from '@inertiajs/vue3';
 import { dashboard, login, register } from '@/routes';
 
-withDefaults(
+const props = withDefaults(
     defineProps<{
         canRegister: boolean;
+        server: string;
     }>(),
     {
         canRegister: true,
@@ -23,6 +24,7 @@ withDefaults(
         <header
             class="mb-6 w-full max-w-[335px] text-sm not-has-[nav]:hidden lg:max-w-4xl"
         >
+            {{ props.server }}
             <nav class="flex items-center justify-end gap-4">
                 <Link
                     v-if="$page.props.auth.user"
